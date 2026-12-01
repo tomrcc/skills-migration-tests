@@ -1,0 +1,81 @@
+# One entry per site, keyed <ssg>/<site>; the site sits at sites/<ssg>/<site>/.
+# upstream.commit is null where the base was imported as a squashed snapshot.
+# test_repo is the per-site repo the site came from; it goes once those are archived.
+# build is optional: install_command, build_command, output_path (a list for several outputs).
+# Without it, builds use the SSG's output folder and the lockfile's package manager.
+
+astro/astro-paper:
+  ssg: astro
+  frameworks: []
+  bookshop: false
+  exercises: Astro 7 blog, pnpm, MDX, Pagefind search built into the build command, astro check in the build
+  upstream:
+    url: https://github.com/satnaing/astro-paper
+    commit: null
+    licence: MIT
+  test_repo: tomrcc/cc-skills-test-astro-paper
+  added: 2026-10-15
+
+astro/astro-svelte-v7-template:
+  ssg: astro
+  frameworks: [svelte]
+  bookshop: false
+  exercises: pnpm workspace with two Astro apps (apps/starter, apps/blog), Svelte components in shared/, Cloudflare adapter
+  upstream:
+    url: https://github.com/casoon/astro-v7-template
+    commit: null
+    licence: MIT
+  test_repo: tomrcc/cc-skills-test-svelte-astro-v7-template
+  added: 2026-11-25
+  build:
+    output_path: [apps/starter/dist/client, apps/blog/dist/client]
+
+astro/astro-theme-vitesse-vue:
+  ssg: astro
+  frameworks: [vue]
+  bookshop: false
+  exercises: Astro 5, Vue components, nested blog collections (notes, talks), content-collection pages
+  upstream:
+    url: https://github.com/kieranwv/astro-theme-vitesse
+    commit: null
+    licence: MIT
+  test_repo: tomrcc/cc-skills-test-astro-theme-vitesse
+  added: 2026-11-18
+  local_changes: posts sorted by date then slug, for deterministic builds
+
+astro/astroplate:
+  ssg: astro
+  frameworks: [react]
+  bookshop: false
+  exercises: Astro 7, pnpm, React components, page content in collections (homepage, about, contact, sections), ships its own agent files (AGENTS.md, CLAUDE.md)
+  upstream:
+    url: https://github.com/zeon-studio/astroplate
+    commit: null
+    licence: MIT
+  test_repo: tomrcc/cc-skills-test-astroplate
+  added: 2026-10-15
+
+astro/astrowind:
+  ssg: astro
+  frameworks: []
+  bookshop: false
+  exercises: Astro 7, npm, widget-based pages with copy hardcoded as props in .astro files, site config in src/config.yaml, posts in src/data/post, MDX, Partytown
+  upstream:
+    url: https://github.com/arthelokyo/astrowind
+    commit: null
+    licence: MIT
+  test_repo: tomrcc/cc-skills-test-astrowind
+  added: 2026-10-15
+
+astro/sendit-astro-bookshop:
+  ssg: astro
+  frameworks: [react]
+  bookshop: true
+  exercises: Astro 5, Bookshop components with page-builder content, React
+  upstream:
+    url: https://github.com/CloudCannon/sendit-astro-template
+    commit: null
+    licence: MIT
+  test_repo: tomrcc/cc-skills-test-sendit-astro-bookshop
+  added: 2026-10-15
+  local_changes: blog, tag, recent-post and feed listings sorted newest first then by slug, for deterministic builds

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/Dev/work/migration-goldens/**)",
+      "Bash(*migration-goldens*)"
+    ]
+  }
+}
